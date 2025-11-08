@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <!--
+Magic Scroll
+Write in markdown and read in html
+   -->
+<link href="data:image/x-icon;base64,AAABAAEAEBAQAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAgAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACe8wAAnHMAAO7vAAD//wAA+D8AAPu/AADauwAAirEAANq7AAD7vwAA8B8AAPx/AADv7wAAnvMAAJxzAAD+/wAA" rel="icon" type="image/x-icon">
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/showdown/1.8.6/showdown.js"></script>
+<!--Stop Google:-->
+<META NAME="robots" CONTENT="noindex,nofollow">
+<title>Trash Magic Scroll</title>    
+</head>
+<body>    
+<div id = "header">
+<a href= "edit.html">EDIT</a>
+</div>
+<div id = "scrollscroll"></div>
+<style>
+#scrollscroll{
+    position:absolute;
+    left:0px;
+    right:0px;
+    bottom:0px;
+    top:80px;
+    padding:1em 1em 1em 1em;
+    overflow:scroll;
+    font-family:Arial;
+    font-size:2em;
+}
+#header{
+    width:100%;
+    position:absolute;
+    left:0px;
+    top:0px;
+    height:80px;
+    text-align:center;
+}
+#header a{
+    font-size:50px;
+    font-family:Arial;
+}
+</style>
+<script>
+scroll = "";
+rawhtml = "";
+var converter = new showdown.Converter();
+converter.setOption('literalMidWordUnderscores', 'true');
+converter.setOption('tables', 'true')
+
+loadscroll("README.md");
+
+function loadscroll(scrollname){
+    filename = scrollname;
+    document.getElementById("scrollscroll").innerHTML = "";
+    document.getElementById("scrollscroll").style.display = "block";
+    var httpc666 = new XMLHttpRequest();
+    httpc666.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+            scroll = this.responseText;
+            rawhtml = converter.makeHtml(scroll);
+            document.getElementById("scrollscroll").innerHTML = rawhtml;
+        //	MathJax.Hub.Typeset();//tell Mathjax to update the math
+
+        }
+    };
+    httpc666.open("GET", "load-file.php?filename=" + scrollname, true);
+    httpc666.send();
+}
+
+</script>
+</body>
+</html>
+
+
+    
+    

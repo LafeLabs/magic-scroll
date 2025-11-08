@@ -1,0 +1,36 @@
+{
+    "html": [
+        "branch.html",
+        "delete-web-files.html",
+        "edit-php-files.html",
+        "edit-web-files.html",
+        "edit.html",
+        "index.html",
+        "qrcode.html"
+    ],
+    "json": [
+        "dna.json"
+    ],
+    "css": [],
+    "js": [],
+    "md": [
+        "README.md",
+        "files.md"
+    ],
+    "text": [],
+    "php": [
+        "branch.txt",
+        "compile-php.txt",
+        "delete-branch.txt",
+        "delete-file.txt",
+        "generate-dna.txt",
+        "list-branches.txt",
+        "list-files.txt",
+        "load-file.txt",
+        "local-replicator.txt",
+        "replicator.txt",
+        "save-file.txt",
+        "save-png.txt",
+        "upload-image.txt"
+    ]
+}

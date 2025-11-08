@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <!--
+Magic Scroll
+Write in markdown and read in html
+   -->
+<link href="data:image/x-icon;base64,AAABAAEAEBAQAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAgAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACe8wAAnHMAAO7vAAD//wAA+D8AAPu/AADauwAAirEAANq7AAD7vwAA8B8AAPx/AADv7wAAnvMAAJxzAAD+/wAA" rel="icon" type="image/x-icon">
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/showdown/1.8.6/showdown.js"></script>
+<!--Stop Google:-->
+<META NAME="robots" CONTENT="noindex,nofollow">
+<title>Trash Magic Scroll</title>    
+</head>
+<body>    
+<div id = "header">
+    <a href= "index.html">READ</a>
+</div>
+<textarea id = "editbox"></textarea>
+<style>
+#editbox{
+    position:absolute;
+    left:1em;
+    right:1em;
+    bottom:1em;
+    top:100px;
+    padding:1em 1em 1em 1em;
+    overflow:scroll;
+    font-family:Arial;
+    font-size:2em;
+}
+#header{
+    width:100%;
+    position:absolute;
+    left:0px;
+    top:0px;
+    height:80px;
+    text-align:center;
+}
+#header a{
+    font-size:50px;
+    font-family:Arial;
+}
+</style>
+<script>
+scroll = "";
+var httpc = new XMLHttpRequest();
+httpc.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+        scroll = this.responseText;
+        document.getElementById("editbox").value = scroll;  
+    }
+};
+httpc.open("GET", "load-file.php?filename=README.md", true);
+httpc.send();
+
+document.getElementById("editbox").onkeyup = function() {
+    scroll = this.value;
+    data = encodeURIComponent(this.value);
+    var httpc = new XMLHttpRequest();
+    var url = "save-file.php";        
+    httpc.open("POST", url, true);
+    httpc.setRequestHeader("Content-Type", "application/x-www-form-urlencoded;charset=utf-8");
+    httpc.send("data="+data+"&filename=README.md");//send text to save-file.php
+}
+
+</script>
+</body>
+</html>
+
+
+    
+    
